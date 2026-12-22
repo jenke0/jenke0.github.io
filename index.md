@@ -2,16 +2,18 @@
 layout: default
 ---
 
-<h1 style="color: #cc0000;">Jorian Benke</h1> 
 
 
 <img id="pic" alt="Random picture" style="max-width:100%">
+
 <script>
 {% assign found = site.static_files | where_exp: "f", "f.path contains '/images/'" | map: "path" %}
 const pics = {{ found | jsonify }};
 const pick = pics[Math.floor(Math.random() * pics.length)];
 document.getElementById('pic').src = "{{ site.baseurl }}" + pick;
 </script>
+
+<h1 style="color: #cc0000;">Jorian Benke</h1> 
 
 
 <h1 style="color: #cc0000;">Overview</h1>
